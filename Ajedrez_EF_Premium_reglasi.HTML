@@ -85,13 +85,13 @@
         .btn-back { background-color: #0984e3; }
         .btn-reset { background-color: #e17055; }
 
-        /* ================= VENTANA MODAL RETO ================= */
+        /* ================= VENTANA MODAL ================= */
         #challenge-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-color: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; flex-direction: column; backdrop-filter: blur(8px);
         }
         .modal-content {
-            background: linear-gradient(135deg, #e17055, #d63031); /* Fondo rojo intenso para indicar alerta/penalización divertida */
+            background: linear-gradient(135deg, #e17055, #d63031); 
             padding: 30px; border-radius: 20px; text-align: center; max-width: 90%; width: 450px;
             box-shadow: 0 0 40px rgba(214, 48, 49, 0.6); border: 4px solid white; animation: bounceIn 0.5s; color: white;
         }
@@ -155,16 +155,16 @@
 
     <div id="challenge-modal">
         <div class="modal-content">
-            <p class="modal-header">¡Ups! Pieza eliminada</p>
-            <div class="modal-title">¡TIEMPO DE RETO!</div>
+            <p class="modal-header" id="modal-header-text">¡Ups! Pieza eliminada</p>
+            <div class="modal-title" id="modal-title-text">¡TIEMPO DE RETO!</div>
             <div class="loser-text" id="loser-indicator">El jugador de las BLANCAS paga:</div>
             <div class="modal-task" id="challenge-text">...</div>
-            <button class="btn-close-modal" onclick="closeModal()">¡Hecho! (Seguir jugando)</button>
+            <button class="btn-close-modal" id="btn-close" onclick="closeModal()">¡Hecho! (Seguir jugando)</button>
         </div>
     </div>
 
 <script>
-    // --- LISTA DE RETOS PARA EL AULA (Material: Bola de papel/Silla/Pupitre) ---
+    // --- LISTA DE RETOS PARA EL AULA ---
     const challenges = [
         "10 Jumping Jacks (Saltos de tijera)",
         "5 Flexiones (en suelo o inclinadas en mesa)",
@@ -192,6 +192,9 @@
     const modal = document.getElementById('challenge-modal');
     const challengeTextElement = document.getElementById('challenge-text');
     const loserIndicator = document.getElementById('loser-indicator');
+    const modalHeaderText = document.getElementById('modal-header-text');
+    const modalTitleText = document.getElementById('modal-title-text');
+    const btnClose = document.getElementById('btn-close');
 
     const piecesSymbols = { 'p': '♟', 't': '♜', 'c': '♞', 'a': '♝', 'd': '♛', 'r': '♚', 'P': '♙', 'T': '♖', 'C': '♘', 'A': '♗', 'D': '♕', 'R': '♔' };
     const initialBoard = [
@@ -202,6 +205,7 @@
     ];
 
     let board = [], turn = 'white', selectedCell = null, possibleMoves = [];
+    let isGameOver = false;
 
     // Funciones de Control de Pantalla
     function showGame() { rulesSection.style.display = 'none'; gameSection.style.display = 'flex'; initGame(); }
@@ -212,6 +216,15 @@
     function initGame() {
         board = JSON.parse(JSON.stringify(initialBoard));
         turn = 'white'; selectedCell = null; possibleMoves = [];
+        isGameOver = false;
+        
+        // Restaurar textos del modal por defecto
+        modalHeaderText.textContent = "¡Ups! Pieza eliminada";
+        modalTitleText.textContent = "¡TIEMPO DE RETO!";
+        btnClose.textContent = "¡Hecho! (Seguir jugando)";
+        btnClose.onclick = closeModal;
+        document.querySelector('.modal-content').style.background = "linear-gradient(135deg, #e17055, #d63031)";
+        
         renderBoard(); updateStatus(); closeModal();
     }
 
@@ -241,7 +254,7 @@
     }
 
     function handleCellClick(r, c) {
-        if (modal.style.display === 'flex') return;
+        if (modal.style.display === 'flex' || isGameOver) return;
         const clickedPiece = board[r][c];
         const move = possibleMoves.find(m => m.r === r && m.c === c);
 
@@ -255,10 +268,16 @@
     function executeMove(move) {
         const target = board[move.r][move.c];
         const piece = board[selectedCell.r][selectedCell.c];
-        const capturedColor = getPieceColor(target); // Color de la pieza comida (el que pierde)
+        const capturedColor = getPieceColor(target); 
         
         board[move.r][move.c] = piece;
         board[selectedCell.r][selectedCell.c] = '';
+        
+        // Comprobar si se ha capturado al rey
+        if (target !== '' && target.toLowerCase() === 'r') {
+            endGame(turn); // El que acaba de mover gana
+            return;
+        }
         
         turn = turn === 'white' ? 'black' : 'white';
         selectedCell = null; possibleMoves = [];
@@ -267,11 +286,36 @@
         if (target !== '') triggerChallenge(capturedColor);
     }
 
+    function endGame(winnerColor) {
+        isGameOver = true;
+        renderBoard();
+        updateStatus();
+        
+        const winnerName = winnerColor === 'white' ? 'BLANCAS' : 'NEGRAS';
+        const loserColor = winnerColor === 'white' ? 'black' : 'white';
+        
+        modalHeaderText.textContent = "¡Jaque Mate / Rey Capturado!";
+        modalTitleText.textContent = "¡FIN DEL JUEGO!";
+        
+        loserIndicator.textContent = `¡Ganan las piezas ${winnerName}!`;
+        loserIndicator.style.backgroundColor = "#f1c40f";
+        loserIndicator.style.color = "#000";
+        
+        challengeTextElement.textContent = `Las piezas enemigas han sido derrotadas. ¡Felicidades al equipo de las ${winnerName}!`;
+        
+        // Cambiar el estilo del modal para que sea de victoria
+        document.querySelector('.modal-content').style.background = "linear-gradient(135deg, #f39c12, #d35400)";
+        
+        btnClose.textContent = "Volver a jugar";
+        btnClose.onclick = initGame;
+        
+        modal.style.display = 'flex';
+    }
+
     function triggerChallenge(loserColor) {
         const randomIndex = Math.floor(Math.random() * challenges.length);
         challengeTextElement.textContent = challenges[randomIndex];
         
-        // Texto dinámico para indicar quién paga
         const loserName = loserColor === 'white' ? 'BLANCAS' : 'NEGRAS';
         loserIndicator.textContent = `El jugador de las ${loserName} debe hacer:`;
         loserIndicator.style.color = loserColor === 'white' ? '#fff' : '#000';
@@ -281,6 +325,11 @@
     }
 
     function updateStatus() {
+        if (isGameOver) {
+            turnText.textContent = `Partida Finalizada`;
+            turnText.className = 'turn-white';
+            return;
+        }
         turnText.textContent = `Turno: ${turn === 'white' ? 'Blancas ⚪' : 'Negras ⚫'}`;
         turnText.className = turn === 'white' ? 'turn-white' : 'turn-black';
     }
