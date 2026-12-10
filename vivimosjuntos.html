@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Interactiva: Vivimos Juntos - Nuestro Barrio (2º Primaria)</title>
+    <style>
+        /* =========================================================
+           ESTILOS GENERALES Y VARIABLES (100% AUTÓNOMO, SIN EXTERNOS)
+           ========================================================= */
+        :root {
+            --bg-page: #f0f7ff;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent-amber: #f59e0b;
+            --accent-amber-light: #fef3c7;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --success-border: #4ade80;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --danger-border: #f87171;
+            --border-soft: #cbd5e1;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            color: var(--text-main);
+            line-height: 1.55;
+            padding-bottom: 60px;
+        }
+
+        /* =========================================================
+           CABECERA SUPERIOR FIJA CON BARRA DE PROGRESO
+           ========================================================= */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            border-bottom: 4px solid #7dd3fc;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+            padding: 12px 16px;
+        }
+
+        .header-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .progress-wrapper {
+            flex: 1 1 240px;
+            max-width: 340px;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0284c7, #22c55e);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* =========================================================
+           CONTENEDOR PRINCIPAL Y TARJETA DE BIENVENIDA / ALUMNO
+           ========================================================= */
+        .container {
+            max-width: 880px;
+            margin: 24px auto 0;
+            padding: 0 16px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+            border: 3px solid #38bdf8;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 24px;
+        }
+
+        .intro-badge {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .intro-card h2 {
+            font-size: 1.5rem;
+            color: #0c4a6e;
+            margin-bottom: 8px;
+        }
+
+        .intro-card p {
+            color: #334155;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .student-box {
+            background-color: #ffffff;
+            border: 2px solid #7dd3fc;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-box label {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .student-box input {
+            flex: 1 1 220px;
+            padding: 10px 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #94a3b8;
+            border-radius: 10px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .student-box input:focus {
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        /* =========================================================
+           AVISO DE VALIDACIÓN (SIN USAR ALERT)
+           ========================================================= */
+        .warning-banner {
+            display: none;
+            background-color: #fef3c7;
+            border: 3px solid #f59e0b;
+            color: #78350f;
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
+        }
+
+        .warning-banner.visible {
+            display: block;
+        }
+
+        /* =========================================================
+           TARJETAS DE LAS 10 ACTIVIDADES
+           ========================================================= */
+        .question-card {
+            background-color: var(--bg-card);
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.25s, transform 0.2s;
+        }
+
+        .question-card.answered {
+            border-color: #7dd3fc;
+        }
+
+        .question-card.unanswered-highlight {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+        }
+
+        .question-card.result-correct {
+            border-color: var(--success-border);
+            background-color: #f6fef9;
+        }
+
+        .question-card.result-wrong {
+            border-color: var(--danger-border);
+            background-color: #fffafa;
+        }
+
+        .q-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .q-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .q-points {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #475569;
+            background-color: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .q-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        /* =========================================================
+           BOTONES DE OPCIÓN MÚLTIPLE (MCQ)
+           ========================================================= */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+        }
+
+        .option-btn.selected {
+            background-color: #bae6fd;
+            border-color: #0284c7;
+            color: #0c4a6e;
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.2);
+        }
+
+        .option-btn.correct-choice {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: #14532d !important;
+        }
+
+        .option-btn.wrong-choice {
+            background-color: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: #7f1d1d !important;
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           VERDADERO / FALSO (TF)
+           ========================================================= */
+        .tf-statement {
+            background-color: #f1f5f9;
+            border-left: 5px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .tf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .tf-btn {
+            justify-content: center;
+            font-size: 1.08rem;
+            font-weight: 800;
+            padding: 16px;
+        }
+
+        /* =========================================================
+           COMPLETAR FRASES CON DESPLEGABLES (DROPDOWN)
+           ========================================================= */
+        .sentence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sentence-row {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #1e293b;
+        }
+
+        .inline-select {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0369a1;
+            background-color: #ffffff;
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            padding: 6px 12px;
+            margin: 0 4px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .inline-select:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        .inline-select.select-correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .inline-select.select-wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        /* =========================================================
+           CLASIFICACIÓN POR BOTONES (CLASSIFY)
+           ========================================================= */
+        .classify-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .classify-item {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+        }
+
+        .classify-item.item-correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+        }
+
+        .classify-item.item-wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
+        }
+
+        .classify-text {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .classify-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-btn {
+            padding: 9px 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #334155;
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-btn:hover:not(:disabled) {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        .cat-btn.selected {
+            background-color: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           CAJA DE EXPLICACIÓN TRAS CORREGIR
+           ========================================================= */
+        .feedback-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.96rem;
+            line-height: 1.5;
+        }
+
+        .feedback-box.visible {
+            display: block;
+        }
+
+        .feedback-box.fb-correct {
+            background-color: #dcfce7;
+            border: 2px solid #22c55e;
+            color: #14532d;
+        }
+
+        .feedback-box.fb-wrong {
+            background-color: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #7f1d1d;
+        }
+
+        .feedback-status {
+            font-weight: 800;
+            font-size: 1.02rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        /* =========================================================
+           BOTÓN PRINCIPAL DE CORRECCIÓN
+           ========================================================= */
+        .submit-area {
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .btn-primary-big {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 520px;
+            padding: 18px 28px;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+            border: none;
+            border-bottom: 5px solid #14532d;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+            transition: transform 0.15s, filter 0.15s;
+        }
+
+        .btn-primary-big:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary-big:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        /* =========================================================
+           BOLETÍN DE CALIFICACIÓN FINAL
+           ========================================================= */
+        .result-card {
+            display: none;
+            background-color: #ffffff;
+            border: 4px solid #38bdf8;
+            border-radius: 24px;
+            padding: 28px 22px;
+            margin-top: 28px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.16);
+        }
+
+        .result-card.visible {
+            display: block;
+        }
+
+        .result-trophy {
+            font-size: 3.6rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .result-student-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 18px;
+        }
+
+        .score-dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .score-pill {
+            background-color: #f0f9ff;
+            border: 3px solid #38bdf8;
+            border-radius: 18px;
+            padding: 16px 24px;
+            min-width: 175px;
+        }
+
+        .score-pill-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0369a1;
+            margin-bottom: 4px;
+        }
+
+        .score-pill-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #0c4a6e;
+        }
+
+        .grade-badge-box {
+            border-radius: 18px;
+            padding: 16px 26px;
+            min-width: 230px;
+            border: 3px solid #22c55e;
+            background-color: #dcfce7;
+        }
+
+        .grade-badge-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #14532d;
+            display: block;
+        }
+
+        .grade-stars {
+            font-size: 1.35rem;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .result-message {
+            max-width: 620px;
+            margin: 0 auto 24px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #334155;
+            background-color: #f8fafc;
+            padding: 16px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-retry {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            background-color: var(--primary);
+            border: none;
+            border-bottom: 4px solid #075985;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .btn-retry:hover {
+            background-color: var(--primary-dark);
+        }
+
+        @media (max-width: 600px) {
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+            .brand-title {
+                font-size: 1.02rem;
+            }
+            .q-title {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         BARRA SUPERIOR FIJA CON PROGRESO
+         ========================================================= -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="brand-box">
+                <span class="brand-icon" aria-hidden="true">🏘️</span>
+                <div>
+                    <span class="brand-subtitle">Proyecto Vivimos Juntos · 2º Primaria</span>
+                    <h1 class="brand-title">Nuestro Barrio y la Ciudad</h1>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-labels">
+                    <span>Progreso de la ficha</span>
+                    <span id="progress-counter">0 / 10 respondidas</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress-bar-role">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL
+         ========================================================= -->
+    <main class="container">
+
+        <!-- Tarjeta de bienvenida y nombre del alumno -->
+        <section class="intro-card">
+            <span class="intro-badge">Conocimiento del Medio · Santillana</span>
+            <h2>¡Conocemos nuestro barrio y cuidamos nuestra ciudad! 🏛️🌳</h2>
+            <p>
+                Completa las <strong>10 actividades</strong> sobre los pueblos y ciudades, el Ayuntamiento, los servicios municipales, el reciclaje y la educación vial. Cada apartado vale <strong>1 punto</strong>.
+            </p>
+            <div class="student-box">
+                <label for="student-name">✏️ Tu nombre (opcional):</label>
+                <input type="text" id="student-name" placeholder="Escribe aquí tu nombre y apellidos..." autocomplete="off">
+            </div>
+        </section>
+
+        <!-- Aviso si faltan preguntas por responder -->
+        <div id="warning-banner" class="warning-banner" role="alert"></div>
+
+        <!-- Contenedor donde JavaScript renderiza las 10 preguntas -->
+        <div id="questions-container"></div>
+
+        <!-- Botón de corregir -->
+        <div class="submit-area">
+            <button type="button" id="btn-grade" class="btn-primary-big">
+                <span>✅ CORREGIR MI FICHA Y VER NOTA</span>
+            </button>
+        </div>
+
+        <!-- Boletín de calificación final -->
+        <section id="result-card" class="result-card" aria-live="polite">
+            <span class="result-trophy" id="result-trophy">🏆</span>
+            <h2 class="result-student-title" id="result-student-title">Boletín de Calificación</h2>
+
+            <div class="score-dashboard">
+                <div class="score-pill">
+                    <span class="score-pill-label">Nota Final</span>
+                    <span class="score-pill-value" id="score-numeric">0 / 10</span>
+                </div>
+                <div class="score-pill">
+                    <span class="score-pill-label">Porcentaje</span>
+                    <span class="score-pill-value" id="score-percent">0%</span>
+                </div>
+                <div class="grade-badge-box" id="grade-badge-box">
+                    <span class="grade-badge-title" id="grade-label">Sobresaliente</span>
+                    <span class="grade-stars" id="grade-stars">⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+
+            <p class="result-message" id="result-message"></p>
+
+            <button type="button" id="btn-retry" class="btn-retry">
+                <span>🔄 Volver a intentar la ficha</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         LÓGICA INTERACTIVA EN JAVASCRIPT PURO
+         ========================================================= -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Banco de las 10 actividades exactas sobre "Vivimos juntos: Nuestro barrio y la ciudad"
+            const QUESTIONS = [
+                {
+                    id: 1,
+                    topic: "Pueblos y ciudades",
+                    icon: "🏙️",
+                    type: "mcq",
+                    title: "1. ¿En qué se diferencia una ciudad de un pueblo?",
+                    options: [
+                        { id: "a", emoji: "🏙️", text: "La ciudad tiene calles anchas, edificios altos y mucha población." },
+                        { id: "b", emoji: "🏡", text: "La ciudad tiene muy pocos habitantes y casi no hay coches." },
+                        { id: "c", emoji: "🌲", text: "En la ciudad todas las casas son iguales y no hay barrios." }
+                    ],
+                    correct: "a",
+                    explanation: "Las ciudades son localidades grandes con muchos habitantes, calles anchas, edificios altos y mucho tráfico."
+                },
+                {
+                    id: 2,
+                    topic: "Nuestro barrio",
+                    icon: "🏘️",
+                    type: "tf",
+                    title: "2. Lee con atención y elige si es Verdadero o Falso:",
+                    statement: "«Un barrio es una parte de una localidad donde viven vecinos y hay calles, tiendas, colegios o parques cercanos.»",
+                    correct: true,
+                    explanation: "¡Verdadero! Las ciudades se dividen en barrios para organizar mejor los servicios y que los vecinos tengan cerca todo lo que necesitan."
+                },
+                {
+                    id: 3,
+                    topic: "El Ayuntamiento",
+                    icon: "🏛️",
+                    type: "dropdown",
+                    title: "3. Completa las frases sobre quién gobierna y organiza nuestra localidad:",
+                    sentences: [
+                        {
+                            before: "El Ayuntamiento está formado por el alcalde o alcaldesa y los ",
+                            options: ["concejales", "bomberos", "carteros"],
+                            correct: "concejales",
+                            after: "."
+                        },
+                        {
+                            before: "Todos ellos trabajan en el edificio del ",
+                            options: ["Ayuntamiento", "polideportivo", "supermercado"],
+                            correct: "Ayuntamiento",
+                            after: " para organizar los servicios de la localidad."
+                        }
+                    ],
+                    explanation: "El alcalde o la alcaldesa y los concejales forman el Ayuntamiento y toman decisiones para mejorar la localidad."
+                },
+                {
+                    id: 4,
+                    topic: "Servicios de emergencia",
+                    icon: "🚒",
+                    type: "mcq",
+                    title: "4. ¿Qué servicios municipales acuden rápidamente cuando hay un incendio o una urgencia médica?",
+                    options: [
+                        { id: "a", emoji: "🌳", text: "El servicio de parques y jardines." },
+                        { id: "b", emoji: "🚒", text: "Los bomberos y las ambulancias." },
+                        { id: "c", emoji: "📚", text: "La biblioteca municipal." }
+                    ],
+                    correct: "b",
+                    explanation: "Los bomberos apagan incendios y realizan rescates, mientras que las ambulancias atienden urgencias sanitarias."
+                },
+                {
+                    id: 5,
+                    topic: "Servicios municipales",
+                    icon: "👷",
+                    type: "classify",
+                    title: "5. Relaciona cada servicio municipal con el trabajo que realiza:",
+                    categories: [
+                        { id: "policia", label: "Policía Local 🚓" },
+                        { id: "limpieza", label: "Servicio de limpieza 🧹" },
+                        { id: "jardineros", label: "Jardineros 🌷" }
+                    ],
+                    items: [
+                        { id: "q5_1", text: "Ordena el tráfico y cuida la seguridad", correct: "policia" },
+                        { id: "q5_2", text: "Barre las calles y recoge la basura", correct: "limpieza" },
+                        { id: "q5_3", text: "Cuidan los parques y las plantas", correct: "jardineros" }
+                    ],
+                    explanation: "La Policía Local vigila y ordena el tráfico, el servicio de limpieza mantiene limpias las calles y los jardineros cuidan los parques."
+                },
+                {
+                    id: 6,
+                    topic: "Cuidado de la ciudad",
+                    icon: "🤝",
+                    type: "tf",
+                    title: "6. Lee esta afirmación sobre la convivencia en la ciudad:",
+                    statement: "«Tirar papeles al suelo o pintar las paredes ensucia y estropea los espacios que son de todos los vecinos.»",
+                    correct: true,
+                    explanation: "¡Verdadero! Las calles, paredes, farolas y parques pertenecen a toda la comunidad y debemos cuidarlos entre todos."
+                },
+                {
+                    id: 7,
+                    topic: "Buenos y malos hábitos",
+                    icon: "🏞️",
+                    type: "classify",
+                    title: "7. Clasifica estas acciones según ayuden o perjudiquen a nuestra ciudad:",
+                    categories: [
+                        { id: "bueno", label: "Buen hábito 👍" },
+                        { id: "malo", label: "Mal hábito 👎" }
+                    ],
+                    items: [
+                        { id: "q7_1", text: "Recoger las cacas de la mascota en una bolsa", correct: "bueno" },
+                        { id: "q7_2", text: "Romper bancos o columpios del parque", correct: "malo" },
+                        { id: "q7_3", text: "Usar las papeleras para tirar los envoltorios", correct: "bueno" }
+                    ],
+                    explanation: "Recoger los excrementos de las mascotas y usar las papeleras son buenos hábitos cívicos; romper el mobiliario urbano perjudica a todos."
+                },
+                {
+                    id: 8,
+                    topic: "Contenedores de reciclaje",
+                    icon: "♻️",
+                    type: "classify",
+                    title: "8. Lleva cada residuo a su contenedor de reciclaje correspondiente:",
+                    categories: [
+                        { id: "amarillo", label: "Contenedor amarillo 🟡" },
+                        { id: "azul", label: "Contenedor azul 🔵" },
+                        { id: "verde", label: "Contenedor verde 🟢" }
+                    ],
+                    items: [
+                        { id: "q8_1", text: "Botella de plástico y lata de refresco", correct: "amarillo" },
+                        { id: "q8_2", text: "Caja de cartón y periódico", correct: "azul" },
+                        { id: "q8_3", text: "Tarro de cristal", correct: "verde" }
+                    ],
+                    explanation: "Al amarillo van envases de plástico, latas y briks; al azul, el papel y el cartón; y al verde, las botellas y tarros de vidrio o cristal."
+                },
+                {
+                    id: 9,
+                    topic: "Residuos orgánicos",
+                    icon: "🍎",
+                    type: "mcq",
+                    title: "9. ¿Dónde debemos tirar los restos de fruta y comida?",
+                    options: [
+                        { id: "a", emoji: "🟤", text: "En el contenedor marrón (o de orgánica)." },
+                        { id: "b", emoji: "🔵", text: "En el contenedor azul de papel." },
+                        { id: "c", emoji: "🟢", text: "En el contenedor verde de vidrio." }
+                    ],
+                    correct: "a",
+                    explanation: "Los restos de fruta, verduras y comida van al contenedor marrón (residuos orgánicos) para poder transformarlos en abono."
+                },
+                {
+                    id: 10,
+                    topic: "Educación vial",
+                    icon: "🚦",
+                    type: "dropdown",
+                    title: "10. Completa las normas de educación vial para caminar seguros por el barrio:",
+                    sentences: [
+                        {
+                            before: "Los peatones caminan por la ",
+                            options: ["acera", "calzada", "rotonda"],
+                            correct: "acera",
+                            after: " y los coches circulan por la calzada."
+                        },
+                        {
+                            before: "Cruzamos la calle por el paso de peatones cuando el muñeco del semáforo está en ",
+                            options: ["verde", "rojo", "amarillo"],
+                            correct: "verde",
+                            after: "."
+                        }
+                    ],
+                    explanation: "Los peatones siempre vamos por la acera y cruzamos por el paso de cebra cuando el semáforo peatonal está en verde."
+                }
+            ];
+
+            // Estado de respuestas del alumno
+            let userAnswers = {};
+            let isGraded = false;
+
+            // Referencias DOM
+            const questionsContainer = document.getElementById("questions-container");
+            const progressCounter = document.getElementById("progress-counter");
+            const progressFill = document.getElementById("progress-fill");
+            const progressBarRole = document.getElementById("progress-bar-role");
+            const warningBanner = document.getElementById("warning-banner");
+            const btnGrade = document.getElementById("btn-grade");
+            const btnRetry = document.getElementById("btn-retry");
+            const resultCard = document.getElementById("result-card");
+
+            // Renderiza todas las preguntas en pantalla
+            function renderQuestions() {
+                questionsContainer.innerHTML = "";
+
+                QUESTIONS.forEach(function (q) {
+                    const card = document.createElement("article");
+                    card.className = "question-card";
+                    card.id = "q-card-" + q.id;
+
+                    // Cabecera de la tarjeta
+                    const headerHtml = `
+                        <div class="q-header">
+                            <span class="q-tag">${q.icon} Apartado ${q.id} · ${q.topic}</span>
+                            <span class="q-points">1 punto</span>
+                        </div>
+                        <h3 class="q-title">${q.title}</h3>
+                    `;
+
+                    let bodyHtml = "";
+
+                    // Tipo 1: Opción múltiple
+                    if (q.type === "mcq") {
+                        bodyHtml += `<div class="options-grid">`;
+                        q.options.forEach(function (opt) {
+                            bodyHtml += `
+                                <button type="button" class="option-btn" data-qid="${q.id}" data-val="${opt.id}">
+                                    <span class="option-emoji">${opt.emoji}</span>
+                                    <span>${opt.text}</span>
+                                </button>
+                            `;
+                        });
+                        bodyHtml += `</div>`;
+                    }
+
+                    // Tipo 2: Verdadero / Falso
+                    if (q.type === "tf") {
+                        bodyHtml += `
+                            <div class="tf-statement">${q.statement}</div>
+                            <div class="tf-grid">
+                                <button type="button" class="option-btn tf-btn" data-qid="${q.id}" data-val="true">
+                                    <span>✅ Verdadero</span>
+                                </button>
+                                <button type="button" class="option-btn tf-btn" data-qid="${q.id}" data-val="false">
+                                    <span>❌ Falso</span>
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    // Tipo 3: Completar con desplegables
+                    if (q.type === "dropdown") {
+                        bodyHtml += `<div class="sentence-list">`;
+                        q.sentences.forEach(function (s, idx) {
+                            let optsHtml = `<option value="">-- Elige --</option>`;
+                            s.options.forEach(function (word) {
+                                optsHtml += `<option value="${word}">${word}</option>`;
+                            });
+                            bodyHtml += `
+                                <div class="sentence-row">
+                                    ${s.before}
+                                    <select class="inline-select" data-qid="${q.id}" data-sidx="${idx}" aria-label="Espacio ${idx + 1} de la pregunta ${q.id}">
+                                        ${optsHtml}
+                                    </select>
+                                    ${s.after}
+                                </div>
+                            `;
+                        });
+                        bodyHtml += `</div>`;
+                    }
+
+                    // Tipo 4: Clasificar por botones
+                    if (q.type === "classify") {
+                        bodyHtml += `<div class="classify-list">`;
+                        q.items.forEach(function (item) {
+                            let catsHtml = "";
+                            q.categories.forEach(function (cat) {
+                                catsHtml += `
+                                    <button type="button" class="cat-btn" data-qid="${q.id}" data-itemid="${item.id}" data-catid="${cat.id}">
+                                        ${cat.label}
+                                    </button>
+                                `;
+                            });
+                            bodyHtml += `
+                                <div class="classify-item" id="citem-${item.id}">
+                                    <span class="classify-text">🔹 ${item.text}</span>
+                                    <div class="classify-btns">${catsHtml}</div>
+                                </div>
+                            `;
+                        });
+                        bodyHtml += `</div>`;
+                    }
+
+                    // Caja oculta de corrección pedagógica
+                    const feedbackHtml = `
+                        <div class="feedback-box" id="fb-${q.id}"></div>
+                    `;
+
+                    card.innerHTML = headerHtml + bodyHtml + feedbackHtml;
+                    questionsContainer.appendChild(card);
+                });
+
+                attachInteractionEvents();
+            }
+
+            // Asocia eventos de clic y cambio a todos los controles
+            function attachInteractionEvents() {
+                // Botones MCQ y Verdadero/Falso
+                const optionButtons = questionsContainer.querySelectorAll(".option-btn");
+                optionButtons.forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        if (isGraded) return;
+                        const qid = Number(btn.getAttribute("data-qid"));
+                        const rawVal = btn.getAttribute("data-val");
+                        const qObj = QUESTIONS.find(function (item) { return item.id === qid; });
+
+                        if (qObj.type === "tf") {
+                            userAnswers[qid] = (rawVal === "true");
+                        } else {
+                            userAnswers[qid] = rawVal;
+                        }
+
+                        // Actualizar selección visual dentro de esa pregunta
+                        const siblings = questionsContainer.querySelectorAll('.option-btn[data-qid="' + qid + '"]');
+                        siblings.forEach(function (s) { s.classList.remove("selected"); });
+                        btn.classList.add("selected");
+
+                        markCardAsAnswered(qid);
+                        updateProgress();
+                    });
+                });
+
+                // Desplegables (Dropdown)
+                const selects = questionsContainer.querySelectorAll(".inline-select");
+                selects.forEach(function (sel) {
+                    sel.addEventListener("change", function () {
+                        if (isGraded) return;
+                        const qid = Number(sel.getAttribute("data-qid"));
+                        const sidx = Number(sel.getAttribute("data-sidx"));
+                        if (!userAnswers[qid]) {
+                            userAnswers[qid] = {};
+                        }
+                        userAnswers[qid][sidx] = sel.value;
+
+                        markCardAsAnswered(qid);
+                        updateProgress();
+                    });
+                });
+
+                // Botones de clasificación
+                const catButtons = questionsContainer.querySelectorAll(".cat-btn");
+                catButtons.forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        if (isGraded) return;
+                        const qid = Number(btn.getAttribute("data-qid"));
+                        const itemId = btn.getAttribute("data-itemid");
+                        const catId = btn.getAttribute("data-catid");
+
+                        if (!userAnswers[qid]) {
+                            userAnswers[qid] = {};
+                        }
+                        userAnswers[qid][itemId] = catId;
+
+                        // Marcar botón seleccionado en su fila
+                        const rowBtns = questionsContainer.querySelectorAll('.cat-btn[data-itemid="' + itemId + '"]');
+                        rowBtns.forEach(function (b) { b.classList.remove("selected"); });
+                        btn.classList.add("selected");
+
+                        markCardAsAnswered(qid);
+                        updateProgress();
+                    });
+                });
+            }
+
+            // Comprueba si una pregunta concreta está completamente respondida
+            function isQuestionComplete(q) {
+                const ans = userAnswers[q.id];
+                if (ans === undefined || ans === null) return false;
+
+                if (q.type === "mcq") {
+                    return typeof ans === "string" && ans.length > 0;
+                }
+                if (q.type === "tf") {
+                    return typeof ans === "boolean";
+                }
+                if (q.type === "dropdown") {
+                    for (let i = 0; i < q.sentences.length; i++) {
+                        if (!ans[i] || ans[i] === "") return false;
+                    }
+                    return true;
+                }
+                if (q.type === "classify") {
+                    for (let i = 0; i < q.items.length; i++) {
+                        const itemId = q.items[i].id;
+                        if (!ans[itemId]) return false;
+                    }
+                    return true;
+                }
+                return false;
+            }
+
+            // Actualiza el borde de la tarjeta cuando se responde
+            function markCardAsAnswered(qid) {
+                const qObj = QUESTIONS.find(function (q) { return q.id === qid; });
+                const card = document.getElementById("q-card-" + qid);
+                if (!card || !qObj) return;
+
+                if (isQuestionComplete(qObj)) {
+                    card.classList.add("answered");
+                    card.classList.remove("unanswered-highlight");
+                } else {
+                    card.classList.remove("answered");
+                }
+            }
+
+            // Actualiza la barra superior de progreso
+            function updateProgress() {
+                let completedCount = 0;
+                QUESTIONS.forEach(function (q) {
+                    if (isQuestionComplete(q)) completedCount++;
+                });
+
+                progressCounter.textContent = completedCount + " / 10 respondidas";
+                progressFill.style.width = (completedCount * 10) + "%";
+                progressBarRole.setAttribute("aria-valuenow", String(completedCount));
+
+                if (completedCount === 10) {
+                    warningBanner.classList.remove("visible");
+                }
+            }
+
+            // Evalúa la ficha completa al pulsar el botón final
+            function gradeWorksheet() {
+                // 1. Verificar si faltan preguntas por responder
+                const missingIds = [];
+                QUESTIONS.forEach(function (q) {
+                    const card = document.getElementById("q-card-" + q.id);
+                    if (!isQuestionComplete(q)) {
+                        missingIds.push(q.id);
+                        card.classList.add("unanswered-highlight");
+                    } else {
+                        card.classList.remove("unanswered-highlight");
+                    }
+                });
+
+                if (missingIds.length > 0) {
+                    warningBanner.textContent = "⚠️ ¡Faltan preguntas por completar! Revisa los apartados: " + missingIds.join(", ") + " antes de corregir la ficha.";
+                    warningBanner.classList.add("visible");
+                    const firstMissingCard = document.getElementById("q-card-" + missingIds[0]);
+                    if (firstMissingCard) {
+                        firstMissingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                    return;
+                }
+
+                warningBanner.classList.remove("visible");
+                isGraded = true;
+
+                // Deshabilitar controles para fijar la corrección
+                const allBtns = questionsContainer.querySelectorAll("button");
+                allBtns.forEach(function (b) { b.disabled = true; });
+                const allSelects = questionsContainer.querySelectorAll("select");
+                allSelects.forEach(function (s) { s.disabled = true; });
+
+                // 2. Calcular puntuación (1 punto por pregunta) y mostrar feedback
+                let totalScore = 0;
+
+                QUESTIONS.forEach(function (q) {
+                    const card = document.getElementById("q-card-" + q.id);
+                    const fbBox = document.getElementById("fb-" + q.id);
+                    const ans = userAnswers[q.id];
+                    let isCorrect = false;
+                    let correctSummary = "";
+
+                    if (q.type === "mcq") {
+                        isCorrect = (ans === q.correct);
+                        const optButtons = card.querySelectorAll(".option-btn");
+                        optButtons.forEach(function (btn) {
+                            const val = btn.getAttribute("data-val");
+                            if (val === q.correct) btn.classList.add("correct-choice");
+                            if (val === ans && !isCorrect) btn.classList.add("wrong-choice");
+                        });
+                        const rightOpt = q.options.find(function (o) { return o.id === q.correct; });
+                        correctSummary = rightOpt ? rightOpt.text : "";
+                    }
+
+                    if (q.type === "tf") {
+                        isCorrect = (ans === q.correct);
+                        const tfButtons = card.querySelectorAll(".option-btn");
+                        tfButtons.forEach(function (btn) {
+                            const valBool = (btn.getAttribute("data-val") === "true");
+                            if (valBool === q.correct) btn.classList.add("correct-choice");
+                            if (valBool === ans && !isCorrect) btn.classList.add("wrong-choice");
+                        });
+                        correctSummary = q.correct ? "Verdadero" : "Falso";
+                    }
+
+                    if (q.type === "dropdown") {
+                        let allRight = true;
+                        const selects = card.querySelectorAll(".inline-select");
+                        q.sentences.forEach(function (s, idx) {
+                            const userWord = ans[idx];
+                            const selEl = selects[idx];
+                            if (userWord === s.correct) {
+                                selEl.classList.add("select-correct");
+                            } else {
+                                selEl.classList.add("select-wrong");
+                                allRight = false;
+                            }
+                        });
+                        isCorrect = allRight;
+                        correctSummary = q.sentences.map(function (s) { return s.correct; }).join(" / ");
+                    }
+
+                    if (q.type === "classify") {
+                        let allItemsRight = true;
+                        const summaryParts = [];
+                        q.items.forEach(function (item) {
+                            const chosenCat = ans[item.id];
+                            const itemBox = document.getElementById("citem-" + item.id);
+                            if (chosenCat === item.correct) {
+                                itemBox.classList.add("item-correct");
+                            } else {
+                                itemBox.classList.add("item-wrong");
+                                allItemsRight = false;
+                            }
+                            const catObj = q.categories.find(function (c) { return c.id === item.correct; });
+                            summaryParts.push(item.text + " → " + (catObj ? catObj.label : ""));
+                        });
+                        isCorrect = allItemsRight;
+                        correctSummary = summaryParts.join(" · ");
+                    }
+
+                    if (isCorrect) {
+                        totalScore += 1;
+                        card.classList.add("result-correct");
+                        fbBox.className = "feedback-box visible fb-correct";
+                        fbBox.innerHTML = `
+                            <span class="feedback-status">✅ ¡Correcto! (+1 punto)</span>
+                            <span>${q.explanation}</span>
+                        `;
+                    } else {
+                        card.classList.add("result-wrong");
+                        fbBox.className = "feedback-box visible fb-wrong";
+                        fbBox.innerHTML = `
+                            <span class="feedback-status">❌ ¡Ups! Respuesta incorrecta (0 puntos)</span>
+                            <div><strong>Respuesta correcta:</strong> ${correctSummary}</div>
+                            <div style="margin-top:4px;">${q.explanation}</div>
+                        `;
+                    }
+                });
+
+                // 3. Mostrar el boletín de calificación final
+                showFinalReport(totalScore);
+            }
+
+            // Rellena y muestra el cuadro de calificación final
+            function showFinalReport(score) {
+                const rawName = document.getElementById("student-name").value.trim();
+                const studentDisplay = rawName.length > 0 ? rawName : "Alumno/a de 2º de Primaria";
+                const percentage = score * 10;
+
+                document.getElementById("result-student-title").textContent = "Boletín de " + studentDisplay;
+                document.getElementById("score-numeric").textContent = score + " / 10";
+                document.getElementById("score-percent").textContent = percentage + "%";
+
+                const trophyEl = document.getElementById("result-trophy");
+                const badgeBox = document.getElementById("grade-badge-box");
+                const gradeLabel = document.getElementById("grade-label");
+                const gradeStars = document.getElementById("grade-stars");
+                const msgEl = document.getElementById("result-message");
+
+                if (score >= 9) {
+                    trophyEl.textContent = "🏆";
+                    gradeLabel.textContent = "Sobresaliente";
+                    gradeStars.textContent = "⭐⭐⭐⭐⭐";
+                    badgeBox.style.backgroundColor = "#dcfce7";
+                    badgeBox.style.borderColor = "#22c55e";
+                    gradeLabel.style.color = "#14532d";
+                    msgEl.textContent = "¡Enhorabuena, " + studentDisplay + "! Eres un vecino o vecina ejemplar. Dominas genial todo sobre nuestro barrio, el Ayuntamiento, el reciclaje y la educación vial.";
+                } else if (score >= 7) {
+                    trophyEl.textContent = "🥇";
+                    gradeLabel.textContent = "Notable";
+                    gradeStars.textContent = "⭐⭐⭐⭐☆";
+                    badgeBox.style.backgroundColor = "#e0f2fe";
+                    badgeBox.style.borderColor = "#0284c7";
+                    gradeLabel.style.color = "#0c4a6e";
+                    msgEl.textContent = "¡Muy buen trabajo, " + studentDisplay + "! Sabes muchísimo sobre cómo funciona tu localidad y cómo cuidarla. Revisa los fallos en rojo para llegar al 10.";
+                } else if (score === 6) {
+                    trophyEl.textContent = "👏";
+                    gradeLabel.textContent = "Bien";
+                    gradeStars.textContent = "⭐⭐⭐☆☆";
+                    badgeBox.style.backgroundColor = "#fef9c3";
+                    badgeBox.style.borderColor = "#eab308";
+                    gradeLabel.style.color = "#713f12";
+                    msgEl.textContent = "¡Buen esfuerzo, " + studentDisplay + "! Has superado la ficha. Lee las explicaciones de las preguntas en rojo para afianzar los servicios del Ayuntamiento y el reciclaje.";
+                } else if (score === 5) {
+                    trophyEl.textContent = "👍";
+                    gradeLabel.textContent = "Suficiente";
+                    gradeStars.textContent = "⭐⭐☆☆☆";
+                    badgeBox.style.backgroundColor = "#ffedd5";
+                    badgeBox.style.borderColor = "#f97316";
+                    gradeLabel.style.color = "#7c2d12";
+                    msgEl.textContent = "¡Aprobado por los pelos, " + studentDisplay + "! Repasa las explicaciones de arriba e inténtalo de nuevo para subir tu nota.";
+                } else {
+                    trophyEl.textContent = "💪";
+                    gradeLabel.textContent = "Necesita mejorar";
+                    gradeStars.textContent = "⭐☆☆☆☆";
+                    badgeBox.style.backgroundColor = "#fee2e2";
+                    badgeBox.style.borderColor = "#ef4444";
+                    gradeLabel.style.color = "#7f1d1d";
+                    msgEl.textContent = "¡No pasa nada, " + studentDisplay + "! Lee despacio las explicaciones en rojo sobre el barrio, el Ayuntamiento y los contenedores, y vuelve a intentarlo.";
+                }
+
+                btnGrade.style.display = "none";
+                resultCard.classList.add("visible");
+                resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            // Reinicia toda la ficha limpiamente
+            function resetWorksheet() {
+                userAnswers = {};
+                isGraded = false;
+                warningBanner.classList.remove("visible");
+                resultCard.classList.remove("visible");
+                btnGrade.style.display = "inline-flex";
+
+                renderQuestions();
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            // Eventos principales
+            btnGrade.addEventListener("click", gradeWorksheet);
+            btnRetry.addEventListener("click", resetWorksheet);
+
+            // Arranque inmediato al cargar el documento
+            renderQuestions();
+            updateProgress();
+        })();
+    </script>
+</body>
+</html>
